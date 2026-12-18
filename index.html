@@ -6,320 +6,358 @@
 <title>Tusha Joshi · Data Engineer</title>
 <meta name="description" content="Tusha Joshi, Data Engineer in Bengaluru. Python, SQL, PySpark, Kafka. Moved 60M records with zero data loss and built a GenAI text-to-SQL tool.">
 <meta property="og:title" content="Tusha Joshi · Data Engineer">
-<meta property="og:description" content="Python · SQL · PySpark · Kafka. 60M-record migration with zero data loss. GenAI text-to-SQL tool. Open to Data Engineer and Data Analyst roles.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23b8a4f5'/><circle cx='10' cy='16' r='3' fill='white'/><circle cx='22' cy='16' r='3' fill='white'/><path d='M13 16h6' stroke='white' stroke-width='2'/></svg>">
+<meta property="og:description" content="Python · SQL · PySpark · Kafka. 60M-record migration with zero data loss. GenAI text-to-SQL tool.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23a98ef5'/><circle cx='10' cy='16' r='3' fill='white'/><circle cx='22' cy='16' r='3' fill='white'/><path d='M13 16h6' stroke='white' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#fbf8ff;--ink:#2a2340;--mute:#6b6385;--line:#e7e0f5;
- --lav:#b8a4f5;--lav2:#efe9ff;--mint:#8fdcc0;--mint2:#e3f7ef;--peach:#ffb89a;--peach2:#fff0e8;--sky:#9cc9f5;--sky2:#e6f2fd;--butter:#f7d97c;--butter2:#fdf6dc;
- --deep:#5b46c9;
-}
+:root{--bg:#fbf8ff;--ink:#251f3a;--mute:#6b6385;--line:#e9e2f7;--lav:#a98ef5;--lav2:#efe9ff;--mint:#6fd3ae;--mint2:#e1f7ee;--peach:#ff9f7a;--peach2:#fff0e8;--sky:#7fb8f2;--sky2:#e5f1fd;--butter:#f3cd57;--butter2:#fdf5d8;--deep:#5b46c9;--H:Sora,system-ui,sans-serif;--M:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--H);line-height:1.05;margin:0}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(251,248,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
-nav b{font-family:Sora,system-ui,sans-serif;font-weight:800;margin-right:auto}
-nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute)}
-nav a:hover{color:var(--deep)}
-nav .cta{background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px}
-nav .cta:hover{color:#fff;background:var(--deep)}
-@media(max-width:760px){nav .hide{display:none}}
-#prog{position:fixed;top:60px;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--lav),var(--mint),var(--peach));z-index:21}
-
-/* hero */
-.hero{padding:56px 0 40px;position:relative}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:8px;background:var(--mint2);color:#21705a;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
-.tag i{width:8px;height:8px;border-radius:50%;background:#2fae86;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.3}}
-.hero h1{font-size:clamp(42px,6.5vw,76px);font-weight:800;margin:18px 0 12px;letter-spacing:-.02em}
-.hero h1 span{background:linear-gradient(90deg,var(--deep),#c06bd8 60%,#e88a63);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:36ch;margin:0 0 24px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.p{background:var(--ink);color:#fff}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
-.flowbox{background:#fff;border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:0 20px 60px -30px rgba(91,70,201,.35)}
-#flow{width:100%;height:330px;display:block}
-.flowcap{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:4px 8px 2px}
-@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}#flow{height:260px}}
-
-/* stage sections */
-.stage{padding:70px 0;position:relative}
-.stage .head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.chip{font:700 13px Sora,system-ui,sans-serif;padding:6px 12px;border-radius:999px}
-.stage h2{font-size:clamp(30px,4.4vw,48px);margin:6px 0 14px;letter-spacing:-.01em}
-.stage .sub{color:var(--mute);max-width:62ch;margin:0 0 30px}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+.sec{padding:70px 0}
+.sec h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.02em}
+.kick{display:inline-block;font:700 13px var(--H);padding:6px 13px;border-radius:999px;margin-bottom:12px}
+.hint{color:var(--mute);margin:8px 0 26px;font-size:16px}
+.reveal{opacity:0;transform:translateY(30px) scale(.98);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
-
-/* pipeline rail between sections */
-.rail{position:relative;height:90px}
-.rail svg{position:absolute;left:50%;transform:translateX(-50%);height:100%;width:40px;overflow:visible}
-.rail .dot{animation:drop 2.4s linear infinite}
-@keyframes drop{from{transform:translateY(-10px);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateY(100px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:rgba(251,248,255,.82);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px var(--H);margin-right:auto;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:10px;background:conic-gradient(var(--lav),var(--mint),var(--peach),var(--lav));animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute)}
+nav a.l:hover{color:var(--deep)}
+nav .cta{background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+@media(max-width:760px){nav a.l{display:none}}
+#bar{position:fixed;top:62px;left:0;height:3px;width:0;z-index:31;background:linear-gradient(90deg,var(--lav),var(--mint),var(--peach))}
+</style>
 <nav><div class="wrap">
- <b>Tusha Joshi</b>
- <a class="hide" href="#extract">About</a>
- <a class="hide" href="#transform">Skills</a>
- <a class="hide" href="#load">Projects</a>
- <a class="hide" href="#serve">Experience</a>
- <a class="cta" href="#contact">Contact</a>
+ <a class="logo" href="#top"><i></i>Tusha</a>
+ <a class="l" href="#ask">Ask my data</a><a class="l" href="#work">Work</a><a class="l" href="#path">Journey</a>
+ <a class="cta" href="#hi">Say hi 👋</a>
 </div></nav>
-<div id="prog"></div>
+<div id="bar"></div>
 
-<header class="hero"><div class="wrap grid">
- <div class="reveal in">
-  <span class="tag"><i></i>Open to Data Engineer &amp; Data Analyst roles</span>
-  <h1>Hi, I'm Tusha.<br><span>I make data move safely.</span></h1>
-  <p class="lead">Data engineer at Capgemini, Bengaluru. 2.5 years of Python, SQL and Kafka on production data: I moved 60M records with zero data loss and built a GenAI text-to-SQL tool.</p>
-  <div class="btns">
-   <a class="btn p" href="#load">See my work</a>
-   <a class="btn" href="Tusha_Joshi_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+<style>
+.hero{position:relative;padding:40px 0 30px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;z-index:-1;animation:float 12s ease-in-out infinite}
+@keyframes float{50%{transform:translate(30px,-30px) scale(1.1)}}
+.hg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.pill i{width:9px;height:9px;border-radius:50%;background:#2fae86;box-shadow:0 0 0 0 #2fae8688;animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px #2fae8600}}
+.hero h1{font-size:clamp(46px,7vw,84px);font-weight:800;letter-spacing:-.03em;margin:16px 0 6px}
+.role{font:800 clamp(24px,3.4vw,38px) var(--H);height:1.25em;background:linear-gradient(90deg,var(--deep),#c06bd8,#e88a63);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role::after{content:"|";color:var(--lav);animation:blink 1s steps(1) infinite;-webkit-text-fill-color:var(--lav)}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--mute);font-size:19px;margin:14px 0 24px;max-width:30ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -12px var(--deep)}
+.btn.p{background:var(--ink);color:#fff}
+.stage{position:relative;background:#fff;border-radius:30px;border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(91,70,201,.5);padding:12px}
+#pipe{width:100%;height:360px;display:block;touch-action:none}
+.ctrl{display:flex;align-items:center;gap:10px;padding:6px 8px 2px;flex-wrap:wrap}
+.run{background:var(--deep);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;display:inline-flex;gap:8px;align-items:center;transition:transform .15s}
+.run:active{transform:scale(.94)}
+.meter{flex:1;display:flex;align-items:center;gap:10px;font:500 14px var(--M);color:var(--mute)}
+.meter div{flex:1;height:8px;border-radius:8px;background:var(--lav2);overflow:hidden}
+.meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lav),var(--mint));transition:width .3s}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px;opacity:0;transition:opacity .2s;white-space:nowrap}
+@media(max-width:880px){.hg{grid-template-columns:minmax(0,1fr)}#pipe{height:290px}}
+</style>
+<header class="hero" id="top">
+ <div class="blob" style="width:380px;height:380px;background:var(--lav2);left:-120px;top:-60px"></div>
+ <div class="blob" style="width:320px;height:320px;background:var(--mint2);right:-80px;top:120px;animation-delay:-4s"></div>
+ <div class="blob" style="width:260px;height:260px;background:var(--peach2);left:40%;bottom:-120px;animation-delay:-8s"></div>
+ <div class="wrap hg">
+  <div>
+   <span class="pill"><i></i>Open to work · Bengaluru / Remote</span>
+   <h1>Tusha Joshi</h1>
+   <div class="role" id="role" aria-live="polite">Data Engineer</div>
+   <p>I build pipelines that move millions of records without breaking a thing.</p>
+   <div class="btns"><a class="btn p" href="#ask">Ask my data ✨</a><a class="btn" href="Tusha_Joshi_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a></div>
+  </div>
+  <div class="stage">
+   <svg id="pipe" aria-label="Interactive data pipeline. Press Run to send records through it."></svg>
+   <div class="tip" id="tip"></div>
+   <div class="ctrl">
+    <button class="run" id="run">▶ Run 60M records</button>
+    <div class="meter"><div><b id="mb"></b></div><span id="mt">0 / 60M</span></div>
+   </div>
   </div>
  </div>
- <div class="flowbox reveal in" aria-label="Animated illustration of records flowing through a data pipeline">
-  <svg id="flow" role="img" aria-hidden="true"></svg>
-  <div class="flowcap"><span>Scroll down: this page is a pipeline</span><span id="cnt">0 records processed</span></div>
- </div>
-</div></header>
-
-<div class="rail" aria-hidden="true"><svg viewBox="0 0 40 90"><line x1="20" y1="0" x2="20" y2="90" stroke="#e7e0f5" stroke-width="3" stroke-dasharray="4 6"/><circle class="dot" cx="20" cy="0" r="5" fill="#b8a4f5"/><circle class="dot" cx="20" cy="0" r="4" fill="#8fdcc0" style="animation-delay:.8s"/><circle class="dot" cx="20" cy="0" r="4" fill="#ffb89a" style="animation-delay:1.6s"/></svg></div>
+</header>
 
 <style>
-.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:start}
-.about p{margin:0 0 14px;font-size:18px}
-.facts{background:var(--lav2);border-radius:24px;padding:22px}
-.facts div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #d6cbf7;font-size:16px}
-.facts div:last-child{border:0}
-.facts span{color:var(--mute)}
-.facts b{text-align:right}
-@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.ask{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.qs{display:flex;flex-direction:column;gap:10px}
+.q{text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:700;min-height:52px;transition:border-color .2s,transform .2s,background .2s}
+.q:hover{transform:translateX(6px);border-color:var(--lav)}
+.q[aria-pressed=true]{background:var(--lav2);border-color:var(--deep)}
+.term{background:#221c35;color:#ece6ff;border-radius:24px;padding:18px;min-height:340px;box-shadow:0 30px 60px -35px #221c35}
+.dots{display:flex;gap:7px;margin-bottom:14px}.dots i{width:11px;height:11px;border-radius:50%}
+.sql{font:500 14.5px/1.7 var(--M);white-space:pre-wrap;min-height:76px}
+.sql .k{color:#c4a8ff}.sql .s{color:#8ff0c8}
+.out{margin-top:14px;background:#fff;color:var(--ink);border-radius:18px;padding:18px;opacity:0;transform:translateY(14px);transition:.5s}
+.out.on{opacity:1;transform:none}
+.out .ans{font:800 clamp(26px,3.4vw,36px) var(--H);margin:4px 0}
+.out small{color:var(--mute)}
+.mini{display:flex;align-items:flex-end;gap:8px;height:80px;margin-top:10px}
+.mini span{flex:1;border-radius:8px 8px 3px 3px;background:var(--lav);transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.demo{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.ask{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="stage" id="extract"><div class="wrap">
- <div class="head reveal"><span class="chip" style="background:var(--lav2);color:var(--deep)">Stage 1 · Extract</span></div>
- <h2 class="reveal">The source: who I am</h2>
- <div class="about">
-  <div class="reveal">
-   <p>I work on data engineering and L2 production support for a large enterprise client's customer data platform, microservices and wallet applications. My day is Python, SQL and Kafka: tracing issues through logs and event streams, fixing data safely, and turning slow manual work into tools.</p>
-   <p>I like problems where data has to change at scale without anything breaking. I also like building tools that let non-technical people get answers from data on their own.</p>
+<section class="sec" id="ask"><div class="wrap">
+ <span class="kick reveal" style="background:var(--lav2);color:var(--deep)">Like my TalkToDB tool, but about me</span>
+ <h2 class="reveal">Ask my data 💬</h2>
+ <p class="hint reveal">Pick a question. Watch it turn into SQL.</p>
+ <div class="ask">
+  <div class="qs reveal" id="qs"></div>
+  <div class="term reveal">
+   <div class="dots"><i style="background:#ff8f7a"></i><i style="background:#f3cd57"></i><i style="background:#6fd3ae"></i></div>
+   <div class="sql" id="sql"></div>
+   <div class="out" id="out"></div>
   </div>
-  <div class="facts reveal">
-   <div><span>Role</span><b>Senior Software Engineer, Data &amp; Automation</b></div>
-   <div><span>Company</span><b>Capgemini · Aug 2024–now</b></div>
-   <div><span>Based in</span><b>Bengaluru · open to remote</b></div>
-   <div><span>Education</span><b>B.Sc. IT · CGPA 9.0/10</b></div>
-   <div><span>Looking for</span><b>Data Engineer · Data Analyst</b></div>
+ </div>
+ <p class="demo">A playful demo with fixed answers. The real TalkToDB works on live databases.</p>
+</div></section>
+
+<style>
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ring{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;text-align:center;transition:transform .3s}
+.ring:hover{transform:translateY(-6px) rotate(-1deg)}
+.ring svg{width:120px;height:120px}
+.ring circle.f{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring b{display:block;font:800 30px var(--H);margin-top:-82px;height:82px}
+.ring p{margin:6px 0 0;font-weight:700;font-size:15px}
+@media(max-width:860px){.rings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec" style="padding-top:20px"><div class="wrap">
+ <div class="rings" id="rings"></div>
+</div></section>
+
+<style>
+.cloud{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 34px;max-width:900px}
+.bub{border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;min-height:44px;animation:bob 4s ease-in-out infinite;transition:transform .2s,box-shadow .2s,opacity .2s}
+.bub:hover{transform:scale(1.12)}
+.bub[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink);transform:scale(1.08)}
+@keyframes bob{50%{translate:0 -6px}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{perspective:1200px;height:340px;border:0;background:none;padding:0;text-align:left;transition:opacity .3s,filter .3s}
+.card.dim{opacity:.28;filter:grayscale(.8)}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;padding:22px;backface-visibility:hidden;display:flex;flex-direction:column}
+.front svg{width:100%;height:150px;margin:4px 0 10px}
+.front h3{font-size:21px}
+.front .st{font:800 34px var(--H);margin-top:auto}
+.front .st small{font:700 13px "DM Sans";display:block;opacity:.75}
+.tap{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:999px}
+.back{transform:rotateY(180deg);background:#fff;border:2px solid var(--line);gap:10px}
+.back h3{font-size:19px}
+.row{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.row i{font-style:normal;font-size:18px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="work"><div class="wrap">
+ <span class="kick reveal" style="background:var(--mint2);color:#1f7a5d">Things I shipped</span>
+ <h2 class="reveal">Tap a card to flip it 🃏</h2>
+ <p class="hint reveal">Or tap a skill to see where I used it.</p>
+ <div class="cloud" id="cloud"></div>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.road{position:relative;margin-top:20px}
+.road svg{width:100%;height:170px;display:block}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-10px}
+.stop{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;text-align:center}
+.stop .e{font-size:34px}
+.stop h3{font-size:19px;margin:6px 0 4px}
+.stop p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:700px){.stops{grid-template-columns:minmax(0,1fr)}.road svg{display:none}}
+</style>
+<section class="sec" id="path"><div class="wrap">
+ <span class="kick reveal" style="background:var(--sky2);color:#2d6aa3">Journey</span>
+ <h2 class="reveal">From classroom to production 🚀</h2>
+ <div class="road">
+  <svg viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true">
+   <path id="rd" d="M60,120 C250,10 330,160 500,80 S780,10 940,90" fill="none" stroke="#e9e2f7" stroke-width="18" stroke-linecap="round"/>
+   <path d="M60,120 C250,10 330,160 500,80 S780,10 940,90" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="14 14"/>
+   <circle r="11" fill="#a98ef5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#rd"/></animateMotion></circle>
+   <circle cx="60" cy="120" r="14" fill="#fff" stroke="#7fb8f2" stroke-width="5"/><circle cx="500" cy="80" r="14" fill="#fff" stroke="#a98ef5" stroke-width="5"/><circle cx="940" cy="90" r="14" fill="#fff" stroke="#6fd3ae" stroke-width="5"/>
+  </svg>
+  <div class="stops">
+   <div class="stop reveal"><div class="e">🎓</div><h3>B.Sc. IT · 2021–24</h3><p>Thakur College, Mumbai · CGPA 9.0</p></div>
+   <div class="stop reveal"><div class="e">⚙️</div><h3>Capgemini · 2024–now</h3><p>Data engineering + L2 production support</p></div>
+   <div class="stop reveal" style="background:var(--mint2);border-color:transparent"><div class="e">✨</div><h3>Next: your team?</h3><p>Data Engineer or Data Analyst</p></div>
   </div>
  </div>
 </div></section>
 
-<div class="rail" aria-hidden="true"><svg viewBox="0 0 40 90"><line x1="20" y1="0" x2="20" y2="90" stroke="#e7e0f5" stroke-width="3" stroke-dasharray="4 6"/><circle class="dot" cx="20" cy="0" r="5" fill="#8fdcc0"/><circle class="dot" cx="20" cy="0" r="4" fill="#9cc9f5" style="animation-delay:1.2s"/></svg></div>
-
 <style>
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.sk{border-radius:22px;padding:20px;transition:transform .3s}
-.sk:hover{transform:translateY(-4px) rotate(-.5deg)}
-.sk h3{font-size:19px;margin-bottom:12px}
-.sk ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-.sk li{background:rgba(255,255,255,.75);padding:5px 12px;border-radius:999px;font-size:15px;font-weight:500}
-@media(max-width:960px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
-.num{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
-.num b{display:block;font:800 clamp(34px,4.5vw,50px)/1 Sora,system-ui,sans-serif;color:var(--deep)}
-.num span{font-size:15px;color:var(--mute)}
-@media(max-width:820px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hi{margin:40px 0 0;background:linear-gradient(120deg,var(--lav2),var(--mint2) 50%,var(--peach2));padding:80px 0;text-align:center;position:relative;overflow:hidden}
+.hi h2{font-size:clamp(36px,6vw,66px);margin-bottom:12px}
+.hi p{color:var(--mute);font-size:18px;margin:0 0 26px}
+.hi .btns{justify-content:center}
+.env{font-size:64px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}30%{transform:rotate(0)}}
+footer{text-align:center;padding:24px;color:var(--mute);font-size:14px}
 </style>
-<section class="stage" id="transform"><div class="wrap">
- <div class="head reveal"><span class="chip" style="background:var(--mint2);color:#21705a">Stage 2 · Transform</span></div>
- <h2 class="reveal">Raw skills, shaped into impact</h2>
- <p class="sub reveal">The tools I use every week, and what they've added up to so far.</p>
- <div class="skills">
-  <div class="sk reveal" style="background:var(--lav2)"><h3>Languages</h3><ul><li>Python</li><li>SQL</li><li>Java</li><li>Node.js</li></ul></div>
-  <div class="sk reveal" style="background:var(--mint2)"><h3>Data engineering</h3><ul><li>Kafka</li><li>PySpark</li><li>Databricks</li><li>ETL</li><li>Batch &amp; real-time</li><li>Data quality</li></ul></div>
-  <div class="sk reveal" style="background:var(--peach2)"><h3>Databases</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>Oracle SQL</li><li>MongoDB</li><li>Query tuning</li></ul></div>
-  <div class="sk reveal" style="background:var(--sky2)"><h3>Platform &amp; tools</h3><ul><li>Docker</li><li>Kubernetes</li><li>Git</li><li>Linux</li><li>Streamlit</li><li>Plotly Dash</li><li>GenAI / LLMs</li></ul></div>
- </div>
- <div class="nums">
-  <div class="num reveal"><b data-to="60" data-suf="M">0</b><span>records moved in one bulk update, zero data loss</span></div>
-  <div class="num reveal"><b data-to="90" data-suf="%+">0</b><span>faster data patches (3 hrs → 15 min, at 3× the rows)</span></div>
-  <div class="num reveal"><b data-to="45" data-suf="">0</b><span>production incidents resolved a month, within SLA</span></div>
-  <div class="num reveal"><b data-to="5" data-pre="&lt;" data-suf=" min">0</b><span>for SQL reports that used to take hours</span></div>
+<section class="hi" id="hi"><div class="wrap">
+ <div class="env">💌</div>
+ <h2>Let's build something.</h2>
+ <p>Hiring for data roles? I reply fast.</p>
+ <div class="btns">
+  <a class="btn p" href="mailto:tushajoshi029@gmail.com">✉️ tushajoshi029@gmail.com</a>
+  <a class="btn" href="https://www.linkedin.com/in/tushajoshi" target="_blank" rel="noopener">in LinkedIn</a>
+  <a class="btn" href="https://github.com/tusha0508" target="_blank" rel="noopener">⌘ GitHub</a>
+  <a class="btn" href="Tusha_Joshi_Resume.pdf" target="_blank" rel="noopener">📄 Resume</a>
  </div>
 </div></section>
-
-<div class="rail" aria-hidden="true"><svg viewBox="0 0 40 90"><line x1="20" y1="0" x2="20" y2="90" stroke="#e7e0f5" stroke-width="3" stroke-dasharray="4 6"/><circle class="dot" cx="20" cy="0" r="5" fill="#ffb89a"/><circle class="dot" cx="20" cy="0" r="4" fill="#b8a4f5" style="animation-delay:1.2s"/></svg></div>
-
-<style>
-.proj{display:grid;gap:22px}
-.pc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:0;border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
-.pc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(91,70,201,.45)}
-.pc .vis{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:220px}
-.pc .vis h3{font-size:clamp(22px,2.6vw,28px)}
-.pc .big{font:800 clamp(38px,5vw,56px)/1 Sora,system-ui,sans-serif}
-.pc .big small{display:block;font:500 15px "DM Sans";margin-top:6px;opacity:.8}
-.pc .body{padding:26px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
-.steps div{position:relative}
-.steps h4{font:700 13px Sora,system-ui,sans-serif;margin:0 0 6px;color:var(--mute)}
-.steps p{margin:0;font-size:15.5px}
-.steps div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:-2px;color:var(--lav);font-weight:800}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.stack span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-@media(max-width:860px){.pc{grid-template-columns:minmax(0,1fr)}.pc .vis{min-height:0}}
-@media(max-width:620px){.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps div:not(:last-child)::after{content:"↓";right:auto;left:0;top:auto;bottom:-14px}}
-.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
-.sp{border-radius:24px;padding:22px;background:var(--butter2)}
-.sp h3{font-size:20px;margin-bottom:8px}
-.sp p{margin:0;font-size:15.5px}
-.sp em{font-style:normal;font-size:13px;font-weight:700;background:#fff;padding:3px 10px;border-radius:999px;margin-left:6px}
-@media(max-width:720px){.side{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="stage" id="load"><div class="wrap">
- <div class="head reveal"><span class="chip" style="background:var(--peach2);color:#a5502c">Stage 3 · Load</span></div>
- <h2 class="reveal">What I've shipped</h2>
- <p class="sub reveal">Problem, what I built, and the result for each. Client details are left out.</p>
- <div class="proj" id="projList"></div>
- <h3 class="reveal" style="font-size:24px;margin-top:40px">Side projects</h3>
- <div class="side">
-  <div class="sp reveal"><h3>Real-time customer events pipeline<em>in progress</em></h3><p>A Kafka + PostgreSQL pipeline in Python that processes simulated shopping and campaign events in real time, with data-quality checks and a live analytics dashboard on the stream.</p><div class="stack"><span>Kafka</span><span>PostgreSQL</span><span>Python</span></div></div>
-  <div class="sp reveal" style="background:var(--sky2)"><h3>Algorithmic trading bot</h3><p>Generates buy and sell signals from live market data using Fibonacci retracement and Bollinger Bands, with a real-time Plotly Dash dashboard of prices, signals and results.</p><div class="stack"><span>Python</span><span>Plotly Dash</span><span>Yahoo Finance API</span></div><p style="margin-top:12px"><a href="https://github.com/tusha0508/Trading-Bot" target="_blank" rel="noopener" style="font-weight:700;color:var(--deep)">View code on GitHub →</a></p></div>
- </div>
-</div></section>
-
-<div class="rail" aria-hidden="true"><svg viewBox="0 0 40 90"><line x1="20" y1="0" x2="20" y2="90" stroke="#e7e0f5" stroke-width="3" stroke-dasharray="4 6"/><circle class="dot" cx="20" cy="0" r="5" fill="#9cc9f5"/><circle class="dot" cx="20" cy="0" r="4" fill="#8fdcc0" style="animation-delay:1.2s"/></svg></div>
-
-<style>
-.tl{position:relative;padding-left:34px}
-.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--lav),var(--mint),var(--peach));border-radius:3px}
-.ti{position:relative;margin-bottom:28px}
-.ti::before{content:"";position:absolute;left:-31px;top:6px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--lav)}
-.ti h3{font-size:21px}
-.ti .when{color:var(--mute);font-size:15px;margin:2px 0 8px}
-.ti ul{margin:0;padding-left:20px}
-.ti li{margin-bottom:5px}
-</style>
-<section class="stage" id="serve"><div class="wrap">
- <div class="head reveal"><span class="chip" style="background:var(--sky2);color:#2d6aa3">Stage 4 · Serve</span></div>
- <h2 class="reveal">Experience &amp; education</h2>
- <div class="tl">
-  <div class="ti reveal"><h3>Senior Software Engineer, Data &amp; Automation · Capgemini</h3><div class="when">Aug 2024 – present · Bengaluru</div>
-   <ul>
-    <li>Migrated 60M records in one bulk update in 2 weeks (about 4M/day) with 0 database locks, full validation and client sign-off</li>
-    <li>Cut data patch time by 90%+ and long-running SQL reports from hours to under 5 minutes by moving heavy work into Python</li>
-    <li>Built and rolled out TalkToDB, a GenAI text-to-SQL tool, plus a Streamlit data-load tool and a Plotly Dash ops dashboard</li>
-    <li>Resolve about 45 production incidents a month within SLA using logs, SQL and Kafka event streams; set up alerts for long-running jobs</li>
-    <li>Aggregated MarTech/Adobe campaign metrics into analytics-ready datasets</li>
-   </ul></div>
-  <div class="ti reveal"><h3>B.Sc. Information Technology · Thakur College of Science &amp; Commerce</h3><div class="when">2021 – 2024 · Mumbai · CGPA 9.0/10</div></div>
- </div>
-</div></section>
-
-<style>
-.contact{background:linear-gradient(135deg,var(--lav2),var(--mint2) 50%,var(--peach2));padding:80px 0;margin-top:30px}
-.contact h2{font-size:clamp(34px,5vw,58px);max-width:16ch;margin:8px 0 14px}
-.contact p{color:var(--mute);max-width:52ch;margin:0 0 26px;font-size:18px}
-.links{display:flex;flex-wrap:wrap;gap:12px}
-.links a{background:#fff;text-decoration:none;font-weight:700;min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1px solid var(--line);transition:transform .2s}
-.links a:hover{transform:translateY(-2px)}
-.links .p{background:var(--ink);color:#fff;border-color:var(--ink)}
-footer{padding:26px 0;color:var(--mute);font-size:14px}
-</style>
-<section class="contact" id="contact"><div class="wrap">
- <span class="chip reveal" style="background:#fff;color:var(--deep)">Output</span>
- <h2 class="reveal">Let's talk about your data team.</h2>
- <p class="reveal">I'm looking for Data Engineer and Data Analyst roles in Bengaluru or remote. The quickest way to reach me is email.</p>
- <div class="links reveal">
-  <a class="p" href="mailto:tushajoshi029@gmail.com">tushajoshi029@gmail.com</a>
-  <a href="https://www.linkedin.com/in/tushajoshi" target="_blank" rel="noopener">LinkedIn</a>
-  <a href="https://github.com/tusha0508" target="_blank" rel="noopener">GitHub</a>
-  <a href="Tusha_Joshi_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
- </div>
-</div></section>
-<footer><div class="wrap">© 2026 Tusha Joshi · Built as a pipeline: extract → transform → load → serve.</div></footer>
+<footer>Built by Tusha Joshi · 2026</footer>
 
 <script>
 {
-const P=[
- {t:"60M-record bulk migration",c:"var(--lav2)",k:"#5b46c9",big:"60M",bs:"records · 2 weeks · 0 locks",
-  p:"A huge data update had to land on a live production database without locking tables or slowing the systems that depend on it.",
-  b:"Optimized Python batch scripts that processed about 4M records a day, with validation at every step.",
-  r:"All 60M records updated with 0 database locks, no load on dependent systems, and client sign-off.",s:["Python","SQL","Batch processing","Data validation"]},
- {t:"TalkToDB: ask data in plain English",c:"var(--mint2)",k:"#21705a",big:"GenAI",bs:"text-to-SQL · rolled out",
-  p:"Non-technical users needed answers from production data without writing SQL, and without any risk to the database.",
-  b:"A natural-language-to-SQL tool on Gemini with AST-based query validation, row caps, timeouts and an audit trail.",
-  r:"Rolled out in stages to non-technical users, who can now get answers themselves.",s:["Node.js","PostgreSQL","Gemini","LLM safety"]},
- {t:"Data patch workflow, rebuilt",c:"var(--peach2)",k:"#a5502c",big:"90%+",bs:"faster",
-  p:"Data patches took about 3 hours for every 1M rows, which slowed incident fixes down.",
-  b:"Rebuilt the workflow in Python, moving heavy processing out of the database.",
-  r:"3M rows now run in about 15 minutes. The same approach cut SQL reports from hours to under 5 minutes.",s:["Python","SQL","Query optimization"]},
- {t:"Excel-to-database load tool",c:"var(--sky2)",k:"#2d6aa3",big:"Seconds",bs:"instead of 20–30 min",
-  p:"Teams loaded Excel data into staging tables by hand, which was slow and error-prone.",
-  b:"A Streamlit tool with configurable keys, constraints and data types, plus validation and data-quality checks.",
-  r:"Imports dropped from 20–30 minutes to seconds, with bad rows caught before they land.",s:["Streamlit","Python","Data quality"]},
- {t:"Ops dashboard with zero SQL",c:"var(--butter2)",k:"#8a6a00",big:"Live",bs:"job control",
-  p:"The ops team needed SQL to check jobs and had to load data manually.",
-  b:"A near-real-time Plotly Dash dashboard to track, rerun, restart and kill jobs, plus alerts for long-running ones.",
-  r:"The team runs jobs without writing SQL, and manual data loads were replaced.",s:["Plotly Dash","Python","Monitoring"]}
-];
-const L=document.getElementById("projList");
-L.innerHTML=P.map(x=>`<article class="pc reveal"><div class="vis" style="background:${x.c};color:${x.k}"><h3 style="color:var(--ink)">${x.t}</h3><div class="big">${x.big}<small>${x.bs}</small></div></div><div class="body"><div class="steps"><div><h4>Problem</h4><p>${x.p}</p></div><div><h4>What I built</h4><p>${x.b}</p></div><div><h4>Result</h4><p>${x.r}</p></div></div><div class="stack">${x.s.map(s=>`<span>${s}</span>`).join("")}</div></div></article>`).join("");
-
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);count(e.target)}}),{threshold:.15});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-function count(el){el.querySelectorAll?.("[data-to]").forEach(b=>{const to=+b.dataset.to,pre=b.dataset.pre||"",suf=b.dataset.suf||"";if(reduce){b.textContent=pre+to+suf;return}let t0=null;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1400);b.textContent=pre+Math.round(to*(1-(1-k)**3))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+const el=(n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
 
-const prog=document.getElementById("prog");
-addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+/* scroll bar + reveal */
+addEventListener("scroll",()=>{const h=document.documentElement;$("bar").style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+"%"},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.dispatchEvent(new Event("seen"));io.unobserve(e.target)}}),{threshold:.2});
+const watch=n=>io.observe(n);
+document.querySelectorAll(".reveal").forEach(watch);
 
-/* hero pipeline animation */
-const svg=document.getElementById("flow"),NS="http://www.w3.org/2000/svg",cnt=document.getElementById("cnt");
-const nodes=[{l:"Source DB",c:"#b8a4f5"},{l:"Python",c:"#8fdcc0"},{l:"Kafka",c:"#9cc9f5"},{l:"Validate",c:"#f7d97c"},{l:"Clean table",c:"#ffb89a"}];
-let W,H,pts=[],parts=[],processed=0;
-const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+/* typing role */
+const roles=["Data Engineer","Data Analyst","Pipeline builder","Kafka + Python","GenAI tinkerer"];
+let ri=0,ci=0,del=false;
+function typeRole(){const w=roles[ri];$("role").textContent=w.slice(0,ci);if(!del&&ci<w.length){ci++;setTimeout(typeRole,70)}else if(!del){del=true;setTimeout(typeRole,1500)}else if(ci>0){ci--;setTimeout(typeRole,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(typeRole,250)}}
+if(!reduce)typeRole();
+
+/* hero pipeline */
+const svg=$("pipe"),tip=$("tip");
+const N=[{l:"Source DB",c:"#7fb8f2",t:"Raw production data"},{l:"Python",c:"#6fd3ae",t:"Batch scripts, 4M records/day"},{l:"Kafka",c:"#a98ef5",t:"Event streams I debug daily"},{l:"Validate",c:"#f3cd57",t:"Data-quality checks, 0 data loss"},{l:"Clean table",c:"#ff9f7a",t:"Analytics-ready, client signed off"}];
+let P=[],parts=[],done=0,goal=0,W,H,path,len;
 function layout(){
  W=svg.clientWidth;H=svg.clientHeight;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML="";
- const narrow=W<460;
- pts=nodes.map((n,i)=>{const f=i/(nodes.length-1);return narrow?{x:W*.5+(i%2?W*.22:-W*.22),y:30+f*(H-60)}:{x:40+f*(W-80),y:H*.5+Math.sin(f*Math.PI*2)*H*.22}});
- let d=`M${pts[0].x},${pts[0].y}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mx=(a.x+b.x)/2;d+=narrow?` C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y}`:` C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`}
- svg.appendChild(el("path",{d,fill:"none",stroke:"#efe9ff","stroke-width":14,"stroke-linecap":"round"}));
- const path=el("path",{d,fill:"none",stroke:"#d9cffa","stroke-width":2,"stroke-dasharray":"5 7",id:"pp"});svg.appendChild(path);
- svg._path=path;svg._len=path.getTotalLength();
- nodes.forEach((n,i)=>{const g=el("g",{});const p=pts[i];
-  g.appendChild(el("circle",{cx:p.x,cy:p.y,r:22,fill:"#fff",stroke:n.c,"stroke-width":4}));
-  const ring=el("circle",{cx:p.x,cy:p.y,r:22,fill:"none",stroke:n.c,"stroke-width":2,opacity:.6});ring.classList.add("ring");ring.style.transformOrigin=`${p.x}px ${p.y}px`;ring.style.animationDelay=i*.35+"s";g.appendChild(ring);
-  const t=el("text",{x:p.x,y:p.y+(narrow?5:(i%2?42:-32)),"text-anchor":narrow?(i%2?"end":"start"):"middle","font-family":"DM Sans","font-size":13,"font-weight":700,fill:"#2a2340"});
-  if(narrow){t.setAttribute("x",p.x+(i%2?-32:32))}
-  t.textContent=n.l;g.appendChild(t);svg.appendChild(g)});
- parts.forEach(p=>svg.appendChild(p.e));
+ const nar=W<480;
+ P=N.map((n,i)=>{const f=i/(N.length-1);return nar?{x:W*.5+(i%2?1:-1)*W*.24,y:34+f*(H-68)}:{x:48+f*(W-96),y:H*.5+Math.sin(f*Math.PI*2)*H*.25}});
+ let d=`M${P[0].x},${P[0].y}`;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],m=(a.x+b.x)/2,my=(a.y+b.y)/2;d+=nar?` C${a.x},${my} ${b.x},${my} ${b.x},${b.y}`:` C${m},${a.y} ${m},${b.y} ${b.x},${b.y}`}
+ svg.append(el("path",{d,fill:"none",stroke:"#f1ecff","stroke-width":22,"stroke-linecap":"round"}));
+ path=el("path",{d,fill:"none",stroke:"#d8ccfb","stroke-width":2.5,"stroke-dasharray":"6 8"});svg.append(path);len=path.getTotalLength();
+ if(!reduce){const a=el("animate",{attributeName:"stroke-dashoffset",from:"28",to:"0",dur:"1s",repeatCount:"indefinite"});path.append(a)}
+ N.forEach((n,i)=>{const p=P[i],g=el("g",{tabindex:0,role:"img","aria-label":n.l+": "+n.t,style:"cursor:pointer"});
+  const halo=el("circle",{cx:p.x,cy:p.y,r:30,fill:n.c,opacity:.18});
+  const c=el("circle",{cx:p.x,cy:p.y,r:24,fill:"#fff",stroke:n.c,"stroke-width":5});
+  const ic=el("text",{x:p.x,y:p.y+6,"text-anchor":"middle","font-size":18});ic.textContent=["🗄️","🐍","📨","✅","📊"][i];
+  const t=el("text",{x:nar?p.x+(i%2?-36:36):p.x,y:nar?p.y+5:p.y+(i%2?50:-40),"text-anchor":nar?(i%2?"end":"start"):"middle","font-family":"DM Sans","font-weight":700,"font-size":13,fill:"#251f3a"});t.textContent=n.l;
+  g.append(halo,c,ic,t);n.g=c;n.h=halo;
+  const show=()=>{tip.textContent=n.t;const r=svg.getBoundingClientRect(),s=svg.parentElement.getBoundingClientRect();tip.style.left=Math.min(Math.max(8,p.x+12-60),W-150)+"px";tip.style.top=(p.y+(r.top-s.top)-56)+"px";tip.style.opacity=1;burst(i,8)};
+  g.addEventListener("mouseenter",show);g.addEventListener("focus",show);g.addEventListener("click",show);
+  g.addEventListener("mouseleave",()=>tip.style.opacity=0);g.addEventListener("blur",()=>tip.style.opacity=0);
+  svg.append(g)});
+ parts.forEach(p=>svg.append(p.e));
 }
-const st=document.createElement("style");st.textContent="@keyframes ring{from{transform:scale(1);opacity:.6}to{transform:scale(1.8);opacity:0}}.ring{animation:ring 2s ease-out infinite}";document.head.appendChild(st);
-const cols=["#b8a4f5","#8fdcc0","#ffb89a","#9cc9f5","#f7d97c"];
-function spawn(){const e=el("rect",{width:9,height:9,rx:3,fill:cols[Math.random()*5|0]});svg.appendChild(e);parts.push({e,s:0,v:.0016+Math.random()*.0016})}
-let last=0;
+const cols=["#a98ef5","#6fd3ae","#ff9f7a","#7fb8f2","#f3cd57"];
+function spawn(s=0,v){const e=el("rect",{width:10,height:10,rx:3,fill:cols[Math.random()*5|0]});svg.append(e);parts.push({e,s,v:v||.004+Math.random()*.004,j:(Math.random()-.5)*10})}
+function burst(i,n){for(let k=0;k<n;k++)spawn(i/(N.length-1)*.98,.006+Math.random()*.006)}
+let lastSpawn=0;
 function tick(t){
- if(!svg._path){requestAnimationFrame(tick);return}
- if(t-last>260&&parts.length<26){spawn();last=t}
- parts=parts.filter(p=>{p.s+=p.v;if(p.s>=1){p.e.remove();processed+=2300000+Math.random()*900000|0;cnt.textContent=(processed>=6e7?"60M+":(processed/1e6).toFixed(1)+"M")+" records processed";return false}
-  const q=svg._path.getPointAtLength(p.s*svg._len);p.e.setAttribute("x",q.x-4.5);p.e.setAttribute("y",q.y-4.5);return true});
+ if(t-lastSpawn>(goal>done?40:420)&&parts.length<90){spawn();lastSpawn=t}
+ parts=parts.filter(p=>{p.s+=p.v;if(p.s>=1){p.e.remove();if(goal>done){done=Math.min(goal,done+1.2)}const k=N[4];k.h.setAttribute("r",36);setTimeout(()=>k.h.setAttribute("r",30),120);return false}
+  const q=path.getPointAtLength(p.s*len);p.e.setAttribute("x",q.x-5);p.e.setAttribute("y",q.y-5+p.j*Math.sin(p.s*20));return true});
+ $("mb").style.width=done/60*100+"%";$("mt").textContent=(done>=60?"60M ✓ 0 lost":done.toFixed(0)+"M / 60M");
+ if(done>=60&&goal===60){$("run").textContent="↻ Run again";goal=61}
  requestAnimationFrame(tick)}
-const ro=new ResizeObserver(()=>layout());ro.observe(svg);layout();
-if(!reduce)requestAnimationFrame(tick);else cnt.textContent="60M records processed";
+$("run").addEventListener("click",()=>{done=0;goal=60;$("run").textContent="⏳ Migrating…";for(let k=0;k<20;k++)spawn(Math.random()*.2)});
+new ResizeObserver(layout).observe(svg);layout();
+if(!reduce)requestAnimationFrame(tick);else $("mt").textContent="60M ✓ 0 lost";
+
+/* Ask my data */
+const Q=[
+ {q:"What's her biggest win?",sql:`<span class="k">SELECT</span> project, records, data_lost
+<span class="k">FROM</span> tusha.projects
+<span class="k">ORDER BY</span> records <span class="k">DESC LIMIT</span> 1;`,a:"60M records migrated",d:"in 2 weeks · 0 database locks · 0 data lost",bars:[18,30,46,64,82,100]},
+ {q:"Which tools does she use most?",sql:`<span class="k">SELECT</span> tool <span class="k">FROM</span> tusha.daily_stack
+<span class="k">WHERE</span> used_in = <span class="s">'production'</span>;`,a:"Python · SQL · Kafka",d:"plus PySpark, PostgreSQL, Docker, Kubernetes"},
+ {q:"How fast can she make things?",sql:`<span class="k">SELECT</span> before, after
+<span class="k">FROM</span> tusha.speedups
+<span class="k">WHERE</span> task = <span class="s">'data_patch'</span>;`,a:"90%+ faster",d:"3 hrs per 1M rows → 15 min for 3M rows",bars:[100,10]},
+ {q:"Has she built with GenAI?",sql:`<span class="k">SELECT</span> name, status <span class="k">FROM</span> tusha.tools
+<span class="k">WHERE</span> uses_llm = <span class="k">TRUE</span>;`,a:"TalkToDB · rolled out",d:"plain English → safe SQL, with validation, row caps and an audit trail"},
+ {q:"Is she open to remote?",sql:`<span class="k">SELECT</span> open_to <span class="k">FROM</span> tusha.preferences;`,a:"Yes ✅",d:"Bengaluru or remote · Data Engineer or Data Analyst"}
+];
+const qs=$("qs");let typing=0;
+qs.innerHTML=Q.map((x,i)=>`<button class="q" id="q${i}" aria-pressed="false">${x.q}</button>`).join("");
+function ask(i){
+ const x=Q[i],id=++typing;qs.querySelectorAll(".q").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+ const out=$("out");out.classList.remove("on");
+ const plain=x.sql.replace(/<[^>]+>/g,"");let n=0;
+ const step=()=>{if(id!==typing)return;n+=reduce?plain.length:2;
+  let shown=0,html="";for(const part of x.sql.split(/(<[^>]+>)/)){if(part.startsWith("<")){html+=part;continue}const take=Math.max(0,Math.min(part.length,n-shown));html+=part.slice(0,take);shown+=part.length}
+  $("sql").innerHTML=html+(n<plain.length?'<span style="opacity:.6">▌</span>':"");
+  if(n<plain.length)setTimeout(step,18);else{
+   out.innerHTML=`<small>1 row · 0.04s</small><div class="ans">${x.a}</div><small>${x.d}</small>`+(x.bars?`<div class="mini">${x.bars.map((h,k)=>`<span style="height:${h}%;background:${cols[k%5]};animation-delay:${k*.08}s"></span>`).join("")}</div>`:"");
+   setTimeout(()=>out.classList.add("on"),60)}};
+ step()}
+qs.querySelectorAll(".q").forEach((b,i)=>b.addEventListener("click",()=>ask(i)));
+let asked=false;$("ask").addEventListener("seen",()=>{});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!asked){asked=true;ask(0);o.disconnect()}},{threshold:.4}).observe($("qs"));
+
+/* rings */
+const R=[{v:60,max:60,l:"M records moved",suf:"M",c:"#a98ef5",e:"🚚"},{v:90,max:100,l:"faster data fixes",suf:"%",c:"#6fd3ae",e:"⚡"},{v:45,max:50,l:"incidents solved / month",suf:"",c:"#ff9f7a",e:"🛠️"},{v:5,max:5,l:"min, down from hours",suf:"<",c:"#7fb8f2",e:"⏱️"}];
+$("rings").innerHTML=R.map((r,i)=>`<div class="ring reveal" id="r${i}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#f1ecff" stroke-width="12"/><circle class="f" cx="60" cy="60" r="50" fill="none" stroke="${r.c}" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/></svg><b data-i="${i}">0</b><p>${r.e} ${r.l}</p></div>`).join("");
+R.forEach((r,i)=>{const n=$("r"+i);watch(n);n.addEventListener("seen",()=>{n.querySelector(".f").style.strokeDashoffset=314*(1-r.v/r.max);const b=n.querySelector("b");let t0;const go=t=>{t0??=t;const k=Math.min(1,(t-t0)/1500),v=Math.round(r.v*(1-(1-k)**3));b.textContent=r.suf==="<"?"<"+v:v+r.suf;if(k<1)requestAnimationFrame(go)};reduce?b.textContent=r.suf==="<"?"<5":r.v+r.suf:requestAnimationFrame(go)})});
+
+/* illustrations */
+const ART={
+ mig:`<svg viewBox="0 0 300 150"><g fill="#fff" stroke="#5b46c9" stroke-width="3"><ellipse cx="60" cy="40" rx="38" ry="12"/><path d="M22 40v66c0 7 17 12 38 12s38-5 38-12V40"/><ellipse cx="240" cy="40" rx="38" ry="12"/><path d="M202 40v66c0 7 17 12 38 12s38-5 38-12V40"/></g><path d="M110 75h80" stroke="#5b46c9" stroke-width="3" stroke-dasharray="6 7"/><path d="M186 67l10 8-10 8" fill="none" stroke="#5b46c9" stroke-width="3"/>${[0,1,2,3].map(k=>`<rect width="12" height="12" rx="3" y="69" fill="${["#a98ef5","#6fd3ae","#ff9f7a","#f3cd57"][k]}"><animate attributeName="x" from="104" to="188" dur="1.6s" begin="${k*.4}s" repeatCount="indefinite"/></rect>`).join("")}<text x="60" y="88" text-anchor="middle" font-size="22">🗄️</text><text x="240" y="88" text-anchor="middle" font-size="22">✨</text></svg>`,
+ talk:`<svg viewBox="0 0 300 150"><rect x="20" y="22" width="170" height="54" rx="20" fill="#fff" stroke="#1f7a5d" stroke-width="3"/><path d="M50 76l-6 18 22-18" fill="#fff" stroke="#1f7a5d" stroke-width="3"/><text x="105" y="56" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="15" fill="#251f3a">"top customers?"</text><rect x="110" y="88" width="170" height="44" rx="16" fill="#251f3a"/><text x="195" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="13" fill="#8ff0c8">SELECT … LIMIT 10</text><circle cx="255" cy="40" r="22" fill="#fff" stroke="#1f7a5d" stroke-width="3"/><text x="255" y="47" text-anchor="middle" font-size="20">🤖</text></svg>`,
+ fast:`<svg viewBox="0 0 300 150"><path d="M60 125a90 90 0 0 1 180 0" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path d="M60 125a90 90 0 0 1 180 0" fill="none" stroke="#ff9f7a" stroke-width="22" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="30"/><line x1="150" y1="125" x2="150" y2="55" stroke="#251f3a" stroke-width="5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-80 150 125;70 150 125;62 150 125" dur="2.4s" repeatCount="indefinite"/></line><circle cx="150" cy="125" r="9" fill="#251f3a"/></svg>`,
+ xls:`<svg viewBox="0 0 300 150"><rect x="20" y="25" width="100" height="100" rx="12" fill="#fff" stroke="#2d6aa3" stroke-width="3"/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${30+c*30}" y="${36+r*21}" width="24" height="14" rx="3" fill="${r===0?"#7fb8f2":"#e5f1fd"}"/>`).join("")).join("")}<path d="M135 75h40" stroke="#2d6aa3" stroke-width="3"/><path d="M170 67l10 8-10 8" fill="none" stroke="#2d6aa3" stroke-width="3"/><circle cx="235" cy="75" r="44" fill="#fff" stroke="#2d6aa3" stroke-width="3"/><path d="M215 76l13 13 26-28" fill="none" stroke="#6fd3ae" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ dash:`<svg viewBox="0 0 300 150"><rect x="20" y="15" width="260" height="120" rx="16" fill="#fff" stroke="#8a6a00" stroke-width="3"/>${[50,80,40,95,65,110].map((h,k)=>`<rect x="${40+k*28}" y="${120-h*.8}" width="18" height="${h*.8}" rx="4" fill="${["#a98ef5","#6fd3ae","#ff9f7a","#7fb8f2","#f3cd57","#a98ef5"][k]}"><animate attributeName="height" values="${h*.8};${h*.5};${h*.8}" dur="${2+k*.3}s" repeatCount="indefinite"/><animate attributeName="y" values="${120-h*.8};${120-h*.5};${120-h*.8}" dur="${2+k*.3}s" repeatCount="indefinite"/></rect>`).join("")}<circle cx="232" cy="45" r="14" fill="#6fd3ae"/><path d="M228 38v14l11-7z" fill="#fff"/><circle cx="262" cy="45" r="14" fill="#ff9f7a"/><rect x="256" y="39" width="12" height="12" rx="2" fill="#fff"/></svg>`,
+ bot:`<svg viewBox="0 0 300 150"><path d="M20 110 L60 90 L95 100 L130 60 L165 75 L200 35 L235 55 L280 30" fill="none" stroke="#2d6aa3" stroke-width="4" stroke-linejoin="round"/><path d="M20 70 Q150 40 280 50" fill="none" stroke="#a98ef5" stroke-width="2" stroke-dasharray="5 6"/><path d="M20 120 Q150 90 280 70" fill="none" stroke="#a98ef5" stroke-width="2" stroke-dasharray="5 6"/><circle cx="130" cy="60" r="9" fill="#6fd3ae"/><text x="130" y="44" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="12" fill="#1f7a5d">BUY</text><circle cx="200" cy="35" r="9" fill="#ff9f7a"/><text x="200" y="22" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="12" fill="#a5502c">SELL</text></svg>`
+};
+const C=[
+ {k:"mig",t:"60M-record migration",bg:"var(--lav2)",fg:"#5b46c9",st:"60M",ss:"records · 0 locks",p:"Huge update on a live database. No downtime allowed.",b:"Optimized Python batch scripts, ~4M records a day.",r:"Done in 2 weeks. Zero data lost. Client signed off.",s:["Python","SQL"]},
+ {k:"talk",t:"TalkToDB (GenAI)",bg:"var(--mint2)",fg:"#1f7a5d",st:"Ask → SQL",ss:"rolled out to users",p:"Non-tech teams couldn't query data themselves.",b:"Plain English → SQL on Gemini, with AST validation, row caps, timeouts, audit trail.",r:"Rolled out in stages. People get answers on their own.",s:["GenAI","Node.js","PostgreSQL"]},
+ {k:"fast",t:"Data fixes, turbo mode",bg:"var(--peach2)",fg:"#a5502c",st:"90%+",ss:"faster",p:"Patches took ~3 hrs per 1M rows.",b:"Rebuilt the workflow in Python.",r:"3M rows in ~15 min. SQL reports: hours → under 5 min.",s:["Python","SQL"]},
+ {k:"xls",t:"Excel → DB in seconds",bg:"var(--sky2)",fg:"#2d6aa3",st:"20 min → 5 s",ss:"per import",p:"Manual, error-prone Excel loads.",b:"Streamlit tool with keys, constraints and data-quality checks.",r:"Imports in seconds. Bad rows caught early.",s:["Streamlit","Python","Data quality"]},
+ {k:"dash",t:"Ops dashboard",bg:"var(--butter2)",fg:"#8a6a00",st:"0 SQL",ss:"needed to run jobs",p:"Ops needed SQL to check and rerun jobs.",b:"Live Plotly Dash board: track, rerun, restart, kill. Plus alerts.",r:"Ops self-serve. Manual loads gone.",s:["Plotly Dash","Python"]},
+ {k:"bot",t:"Trading bot (side project)",bg:"#fff",fg:"#2d6aa3",st:"Live signals",ss:"Fibonacci + Bollinger",p:"Wanted to test strategies on live market data.",b:"Python bot on the Yahoo Finance API with a Plotly Dash view.",r:"Real-time buy/sell signals. <a href='https://github.com/tusha0508/Trading-Bot' target='_blank' rel='noopener' style='color:#5b46c9;font-weight:700'>See code →</a>",s:["Python","Plotly Dash"]}
+];
+$("cards").innerHTML=C.map((c,i)=>`<div class="card reveal" data-s="${c.s.join("|")}"><div class="inner" role="button" tabindex="0" aria-label="${c.t}. Press to flip for details.">
+ <div class="face front" style="background:${c.bg};color:${c.fg};${c.bg==="#fff"?"border:2px solid var(--line)":""}"><span class="tap">tap ↻</span>${ART[c.k]}<h3 style="color:var(--ink)">${c.t}</h3><div class="st">${c.st}<small>${c.ss}</small></div></div>
+ <div class="face back"><h3>${c.t}</h3><div class="row"><i>😩</i><span>${c.p}</span></div><div class="row"><i>🛠️</i><span>${c.b}</span></div><div class="row"><i>🎉</i><span>${c.r}</span></div><div class="chips">${c.s.map(s=>`<span>${s}</span>`).join("")}</div></div>
+</div></div>`).join("");
+document.querySelectorAll(".card").forEach(cd=>{watch(cd);const inn=cd.querySelector(".inner");const f=e=>{if(e.target.closest("a"))return;cd.classList.toggle("flip")};inn.addEventListener("click",f);inn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f(e)}})});
+
+/* skill cloud */
+const S=[["Python","#a98ef5"],["SQL","#6fd3ae"],["GenAI","#7fb8f2"],["Streamlit","#f3cd57"],["Plotly Dash","#a98ef5"],["PostgreSQL","#6fd3ae"],["Data quality","#ff9f7a"],["Node.js","#7fb8f2"]];
+const extra=["Kafka","PySpark","Databricks","Docker","Kubernetes","MongoDB","Git","Linux"];
+$("cloud").innerHTML=S.map(([s,c],i)=>`<button class="bub" aria-pressed="false" data-k="${s}" style="background:${c}33;color:var(--ink);animation-delay:${-i*.45}s">${s}</button>`).join("")+extra.map((s,i)=>`<span class="bub" style="background:#fff;border:1px solid var(--line);animation-delay:${-i*.6}s;cursor:default">${s}</span>`).join("");
+let cur=null;
+$("cloud").querySelectorAll("button.bub").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k;cur=cur===k?null:k;
+ $("cloud").querySelectorAll("button.bub").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===cur));
+ document.querySelectorAll(".card").forEach(cd=>cd.classList.toggle("dim",!!cur&&!cd.dataset.s.split("|").includes(cur)))}));
 }
 </script>
 </body>
